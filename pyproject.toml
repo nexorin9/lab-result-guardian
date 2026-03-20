@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab-result-guardian"
+version = "0.1.0"
+description = "Lab Result Abandonment Detector - Monitor critical lab results through a state machine"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "python-dotenv>=1.0",
+    "anthropic>=0.18",
+    "click>=8.1",
+    "rich>=13.0",
+]
+
+[project.scripts]
+lab-guardian = "src.cli:cli"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

@@ -1,0 +1,87 @@
+{
+  "_comment": "Lab Result Guardian - Escalation Chain Configuration",
+  "_description": "Defines the default escalation chain and per-department overrides for abandoned lab result notifications.",
+
+  "default_chain": [
+    "nurse",
+    "resident",
+    "attending",
+    "department_head"
+  ],
+
+  "_default_chain_description": "Standard escalation order: nurse → resident → attending → department_head",
+
+  "department_overrides": {
+    "Internal Medicine": {
+      "chain": [
+        "charge_nurse",
+        "resident",
+        "fellow",
+        "attending",
+        "division_chief"
+      ],
+      "contact": {
+        "charge_nurse": "int-med-charge@hospital.example.com",
+        "resident": "int-med-resident@hospital.example.com",
+        "fellow": "int-med-fellow@hospital.example.com",
+        "attending": "int-med-attending@hospital.example.com",
+        "division_chief": "int-med-chief@hospital.example.com"
+      }
+    },
+
+    "Surgery": {
+      "chain": [
+        "or_charge_nurse",
+        "surgical_resident",
+        "senior_resident",
+        "attending_surgeon",
+        "surgical_chief"
+      ],
+      "contact": {
+        "or_charge_nurse": "surgery-or-nurse@hospital.example.com",
+        "surgical_resident": "surgery-resident@hospital.example.com",
+        "senior_resident": "surgery-sr-resident@hospital.example.com",
+        "attending_surgeon": "surgery-attending@hospital.example.com",
+        "surgical_chief": "surgery-chief@hospital.example.com"
+      }
+    },
+
+    "Emergency": {
+      "chain": [
+        "ed_charge_nurse",
+        "ed_resident",
+        "ed_attending",
+        "ed_director"
+      ],
+      "contact": {
+        "ed_charge_nurse": "ed-charge@hospital.example.com",
+        "ed_resident": "ed-resident@hospital.example.com",
+        "ed_attending": "ed-attending@hospital.example.com",
+        "ed_director": "ed-director@hospital.example.com"
+      }
+    },
+
+    "ICU": {
+      "chain": [
+        "icu_charge_nurse",
+        "icu_fellow",
+        "icu_attending",
+        "medical_director"
+      ],
+      "contact": {
+        "icu_charge_nurse": "icu-charge@hospital.example.com",
+        "icu_fellow": "icu-fellow@hospital.example.com",
+        "icu_attending": "icu-attending@hospital.example.com",
+        "medical_director": "icu-director@hospital.example.com"
+      }
+    }
+  },
+
+  "_configuration_notes": {
+    "chain_levels": "Each chain must have at least 2 levels. Levels are escalated in order.",
+    "department_matching": "Department names must match exactly how they appear in lab result records.",
+    "contact_fields": "Contact info is used for notification delivery (email/pager integration).",
+    "custom_levels": "Any valid role name can be used in a chain - no fixed vocabulary required.",
+    "loading": "This file is loaded by EscalationChain.from_config() in src/escalation.py"
+  }
+}
